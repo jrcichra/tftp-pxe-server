@@ -1,6 +1,6 @@
 # Build natively and cross-compile per target: running `go build` under QEMU for
 # arm64/arm-v7 made CI ~10 min. The runtime stage has no RUN, so nothing is emulated.
-FROM --platform=$BUILDPLATFORM golang:1.27.3-bookworm AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm AS builder
 ARG TARGETOS TARGETARCH TARGETVARIANT
 WORKDIR /app
 # third_party/tftp is a `replace` target in go.mod, so it must be present for the download layer
